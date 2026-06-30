@@ -1,0 +1,219 @@
+.tc-panel {
+  position: relative;
+  margin-top: var(--spacing-xl);
+  padding: var(--spacing-xl);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+}
+
+.tc-accent {
+  position: absolute;
+  inset: 0;
+  border-top: 3px solid transparent;
+  border-image: linear-gradient(90deg, #6366f1, #8b5cf6) 1;
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Header */
+.tc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-md);
+  flex-wrap: wrap;
+  margin-bottom: var(--spacing-lg);
+}
+
+.tc-head-left {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.tc-head-icon {
+  color: #6366f1;
+}
+
+.tc-head-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-family: var(--font-heading);
+}
+
+.tc-badge {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: var(--glass-bg);
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--border-medium);
+}
+
+/* Scenario */
+.tc-scenario {
+  padding: var(--spacing-md) 1.25rem;
+  background: rgba(99, 102, 241, 0.06);
+  border: 1px solid rgba(99, 102, 241, 0.2);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-lg);
+}
+
+.tc-scenario-label {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6366f1;
+  margin-bottom: 6px;
+}
+
+.tc-scenario-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 6px 0;
+  color: var(--text-primary);
+}
+
+.tc-scenario-desc {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Test case list */
+.tc-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+/* Card */
+.tc-card {
+  border-radius: var(--radius-lg);
+  border: 1px solid;
+  overflow: hidden;
+}
+
+.tc-card-header {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid;
+}
+
+.tc-card-icon {
+  flex-shrink: 0;
+}
+
+.tc-card-title {
+  flex: 1;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.tc-type-badge {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 2px 10px;
+  border-radius: var(--radius-full);
+}
+
+.tc-card-body {
+  padding: var(--spacing-md) 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.tc-section-label {
+  display: block;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+
+/* Steps */
+.tc-steps-list {
+  margin: 0;
+  padding-left: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.tc-steps-list li {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+/* Expected */
+.tc-expected-text {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+/* Happy path — green */
+.tc-happy {
+  background: var(--success-bg);
+  border-color: var(--success-border);
+}
+.tc-happy .tc-card-header {
+  background: rgba(16, 185, 129, 0.06);
+  border-bottom-color: var(--success-border);
+}
+.tc-happy .tc-card-icon { color: var(--success); }
+.tc-happy .tc-section-label { color: var(--success); }
+.tc-happy .tc-type-badge {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--success);
+}
+
+/* Edge case — amber */
+.tc-edge {
+  background: var(--warning-bg);
+  border-color: var(--warning-border);
+}
+.tc-edge .tc-card-header {
+  background: rgba(245, 158, 11, 0.06);
+  border-bottom-color: var(--warning-border);
+}
+.tc-edge .tc-card-icon { color: var(--warning); }
+.tc-edge .tc-section-label { color: var(--warning); }
+.tc-edge .tc-type-badge {
+  background: rgba(245, 158, 11, 0.15);
+  color: var(--warning);
+}
+
+/* Failure case — red */
+.tc-failure {
+  background: var(--error-bg);
+  border-color: var(--error-border);
+}
+.tc-failure .tc-card-header {
+  background: rgba(239, 68, 68, 0.06);
+  border-bottom-color: var(--error-border);
+}
+.tc-failure .tc-card-icon { color: var(--error); }
+.tc-failure .tc-section-label { color: var(--error); }
+.tc-failure .tc-type-badge {
+  background: rgba(239, 68, 68, 0.15);
+  color: var(--error);
+}
+
+@media (max-width: 768px) {
+  .tc-panel { padding: var(--spacing-md); }
+  .tc-head { flex-direction: column; align-items: flex-start; }
+}

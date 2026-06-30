@@ -1,0 +1,23 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+.venv
+venv/
+ENV/
+env/
+*.db
+*.sqlite
+*.sqlite3
+faiss_index/
+cloned_repos/
+uploaded_docs/
+.DS_Store
+*.log
+node_modules/
+dist/
+build/
+
+# Keep docs folder structure
+!docs/.gitkeep

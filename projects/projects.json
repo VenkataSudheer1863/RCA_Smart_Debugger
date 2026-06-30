@@ -1,0 +1,25 @@
+{
+  "LOS": {
+    "name": "LOS",
+    "repo_path": "./projects\\LOS\\cloned_repos\\LOS_1777370809",
+    "repo_url": "https://github.com/Rohankumar3105/LOS",
+    "github_token": null,
+    "jira_project_key": "JUBN",
+    "created_at": "2026-04-28T15:36:49.635453",
+    "code_indexed": true,
+    "business_docs_processed": true,
+    "context_built": true,
+    "stats": {
+      "files_parsed": 62,
+      "languages": {
+        "python": 35,
+        "other": 5,
+        "javascript": 22
+      },
+      "code_blocks": 352,
+      "business_rules": 22,
+      "embeddings": 363,
+      "tickets_processed": 0
+    }
+  }
+}

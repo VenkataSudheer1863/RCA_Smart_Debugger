@@ -1,0 +1,59 @@
+LOS-101
+Summary: Silent error handling in KYC file upload causes failures to go unnoticed
+Description: The KYC submission flow catches errors when fetching customer data but does not display them to the user. If a user attempts to upload KYC documents without having a complete customer profile, the system throws an error indicating that no customer profile exists, but this error is silently handled and no feedback is shown on the UI, leaving the user unaware of the failure.
+
+LOS-102
+Summary: Payment history displays incorrect date field causing undefined values
+Description: The PaymentProcessing frontend component incorrectly references a payment_date field in the transaction history table, while the backend Payment model provides the field as paid_at. This mismatch results in undefined values, causing errors such as failure in date formatting and displaying invalid or missing dates in the UI.
+
+LOS-103
+Summary: Empty catch blocks in frontend swallow errors without logging
+Description: Multiple frontend pages, including Dashboard, VerifyKYC, GenerateCreditScore, MyLoans, and PaymentHistory, use empty catch blocks that silently ignore errors. As a result, API failures such as network issues or server errors are neither logged in the console nor shown to the user, making debugging difficult and leaving users unaware that an error occurred.
+
+LOS-104
+Summary: Customer can create multiple profiles leading to data inconsistency
+Description: The customer creation process checks for duplicate user IDs only after the creation request is initiated. This creates a race condition where multiple rapid requests can bypass the duplicate check and result in multiple customer profiles being created for the same user, eventually causing database integrity constraint violations and inconsistent data.
+
+LOS-105
+Summary: KYC file upload has no file size validation causing server crashes
+Description: The KYC upload endpoint accepts files of any size without validation. When very large files (e.g., over 100MB) are uploaded, the backend attempts to read them into memory, which can exhaust system resources and cause memory allocation failures, making the server unresponsive or crashing entirely.
+
+LOS-106
+Summary: Loan application allows negative tenure causing EMI calculation errors
+Description: Although tenure is expected to be within a valid range (6–60 months), validation is applied after EMI calculations are performed. If a user bypasses frontend validation and submits a negative tenure value directly via the API, it can lead to incorrect calculations such as division by zero or invalid EMI values before the validation error is triggered.
+
+LOS-107
+Summary: Payment processing doesn't validate EMI number bounds
+Description: The payment processing logic does not verify whether the provided EMI number exists for a given loan before attempting to process the payment. If an invalid EMI number is used, the database query returns no result, leading to runtime errors when the system tries to access attributes of a non-existent EMI record.
+
+LOS-108
+Summary: Credit score generation has no idempotency causing duplicate scores
+Description: The credit score generation process lacks proper idempotency and transaction isolation. When multiple concurrent requests are made for the same customer, race conditions can occur, leading to duplicate credit score records being created instead of updating an existing record, resulting in database constraint violations.
+
+LOS-109
+Summary: JWT token expiration not handled gracefully in frontend
+Description: When a user's JWT token expires after a period of inactivity, the frontend automatically redirects the user to the login page through an interceptor. However, this happens without any warning or notification, and any unsaved data or in-progress actions are lost, negatively impacting user experience.
+
+LOS-110
+Summary: Database connection not properly closed in error scenarios
+Description: Although database sessions are intended to be closed using a try-finally mechanism, exceptions occurring during transaction commits can leave sessions in an inconsistent state. Under high load, this can result in database connections not being released properly, eventually exhausting the connection pool and causing system failures.
+
+LOS-111
+Summary: EMI schedule generation doesn't handle leap years correctly
+Description: The EMI schedule generation logic calculates due dates using fixed 30-day intervals rather than actual calendar months. This approach ignores variations in month lengths and leap years, causing due dates to drift over time and resulting in incorrect repayment schedules.
+
+LOS-112
+Summary: No rate limiting on authentication endpoints enables brute force attacks
+Description: The authentication endpoint does not implement any rate limiting, account lockout mechanisms, or CAPTCHA protections. This allows attackers to perform unlimited login attempts, making the system vulnerable to brute force attacks on user credentials.
+
+LOS-113
+Summary: CORS allows all origins in production configuration
+Description: The application uses a static CORS configuration intended for local development, allowing specific localhost origins. This configuration is not updated for production environments, potentially allowing unintended domains or misconfigured access, leading to security risks or frontend integration issues.
+
+LOS-114
+Summary: Password stored in localStorage is a security risk
+Description: Authentication tokens are stored in localStorage, which makes them accessible to any JavaScript code running in the browser. If an XSS vulnerability exists, attackers can extract these tokens, leading to potential account compromise. A more secure approach would involve using HttpOnly cookies.
+
+LOS-115
+Summary: SQL injection possible through customer search if implemented
+Description: While the current implementation uses an ORM that protects against SQL injection, introducing raw SQL queries without proper parameterization in future features such as search functionality could expose the system to SQL injection vulnerabilities. Preventive measures should be enforced during development and code reviews.

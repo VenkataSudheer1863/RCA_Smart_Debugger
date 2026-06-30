@@ -1,0 +1,44 @@
+# Core tree-sitter
+tree-sitter
+
+# Python
+tree-sitter-python
+
+# JavaScript/TypeScript
+tree-sitter-javascript
+tree-sitter-typescript
+
+# Java
+tree-sitter-java
+
+# C/C++
+tree-sitter-c
+tree-sitter-cpp
+
+# C#
+tree-sitter-c-sharp
+
+# Go
+tree-sitter-go
+
+# Rust
+tree-sitter-rust
+
+# Ruby
+tree-sitter-ruby
+
+# PHP
+tree-sitter-php
+
+# Swift
+tree-sitter-swift
+
+# Kotlin
+tree-sitter-kotlin
+
+# Scala
+tree-sitter-scala
+
+# COBOL / Legacy Mainframe
+# No additional dependencies required - COBOL parsing uses regex-based approach.
+# For future AST-level parsing, consider adding: tree-sitter-cobol
